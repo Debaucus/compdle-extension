@@ -1,0 +1,7 @@
+packages:
+  - "apps/extension"
+  - "packages/games"
+  - "packages/shared"
+
+allowBuilds:
+  esbuild: true

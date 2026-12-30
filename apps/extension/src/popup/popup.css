@@ -1,0 +1,32 @@
+@import "tailwindcss";
+@import "@compdle/shared/theme.css";
+
+:root {
+  --btn-h: 2.4rem;
+  --btn-h-sm: 2rem;
+}
+
+@layer base {
+  body {
+    width: 380px;
+    min-height: 460px;
+    max-height: 580px;
+    margin: 0;
+    overflow-y: auto;
+    font-family: var(--f-body);
+    background-color: var(--c-canvas);
+    background-image: var(--canvas-decor);
+    color: var(--c-ink);
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  dialog:modal {
+    overscroll-behavior: contain;
+  }
+
+  dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background: rgb(0 0 0 / 0.45);
+  }
+}

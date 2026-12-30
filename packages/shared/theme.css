@@ -1,0 +1,378 @@
+/* ==========================================================================
+   Compdle shared Morning Table design tokens & Tailwind v4 component layer.
+   Consumed by Compdle apps via `@import "@compdle/shared/theme.css";`.
+   ========================================================================== */
+
+@source "./src";
+
+@theme inline {
+  --color-canvas: var(--c-canvas);
+  --color-surface: var(--c-surface);
+  --color-sunken: var(--c-sunken);
+  --color-ink: var(--c-ink);
+  --color-dim: var(--c-dim);
+  --color-faint: var(--c-faint);
+  --color-line: var(--c-line);
+  --color-rule: var(--c-rule);
+  --color-brand: var(--c-brand);
+  --color-onbrand: var(--c-onbrand);
+  --color-accent: var(--c-accent);
+  --color-onaccent: var(--c-onaccent);
+  --color-good: var(--c-good);
+  --color-warn: var(--c-warn);
+  --color-bad: var(--c-bad);
+  --color-hit: var(--c-hit);
+  --color-onhit: var(--c-onhit);
+  --color-near: var(--c-near);
+  --color-miss: var(--c-miss);
+  --font-display: var(--f-display);
+  --font-sans: var(--f-body);
+  --font-mono: var(--f-mono);
+  --radius-card: var(--r-card);
+  --radius-ctl: var(--r-ctl);
+  --shadow-card: var(--s-card);
+  --shadow-tile: var(--s-tile);
+  --shadow-btn: var(--s-btn);
+  --shadow-btn-hover: var(--s-btn-hover);
+}
+
+/* ---------- Theme: MORNING - warm porcelain & tactile ceramic (default) --- */
+:root,
+[data-theme="morning"] {
+  color-scheme: light;
+  --c-canvas: #f7f5f0;
+  --c-surface: #ffffff;
+  --c-sunken: #efece4;
+  --c-ink: #181715;
+  --c-dim: #5c5850;
+  --c-faint: #7a746a;
+  --c-line: #e5e0d5;
+  --c-rule: #e8e3d8;
+  --c-brand: #0275b3;
+  --c-onbrand: #ffffff;
+  --c-accent: #ea580c;
+  --c-onaccent: #ffffff;
+  --c-good: #2f7d36;
+  --c-warn: #854d00;
+  --c-bad: #be1e3c;
+  --c-toast-good-bg: #1e6b29;
+  --c-toast-good-fg: #ffffff;
+  --c-toast-good-border: #14531d;
+  --c-toast-bad-bg: #b41b38;
+  --c-toast-bad-fg: #ffffff;
+  --c-toast-bad-border: #8d132a;
+  --c-hit: #4ca154;
+  --c-onhit: #ffffff;
+  --c-near: #d99b00;
+  --c-miss: #dcd6c8;
+  --c-tile-green: #4ca154;
+  --c-tile-orange: #ea580c;
+  --c-tile-blue: #0284c7;
+  --c-tile-purple: #8b5cf6;
+  --c-gold-bg: #fef3c7;
+  --c-gold-fg: #92400e;
+  --c-gold-line: #f59e0b;
+  --c-silver-bg: #f1f5f9;
+  --c-silver-fg: #334155;
+  --c-silver-line: #cbd5e1;
+  --c-bronze-bg: #ffedd5;
+  --c-bronze-fg: #9a3412;
+  --c-bronze-line: #fdba74;
+  --r-card: 16px;
+  --r-ctl: 11px;
+  --bw: 1px;
+  --btn-h: 2.75rem;
+  --btn-h-sm: 2.125rem;
+  --s-card: 0 1px 0 #ddd7c9, 0 6px 18px -10px rgb(24 23 21 / 0.12);
+  --s-tile: 0 1px 0 #ddd7c9, 0 3px 10px -4px rgb(24 23 21 / 0.1);
+  --s-btn: 0 2px 0 #015482, 0 4px 12px -4px rgb(2 117 179 / 0.32);
+  --s-btn-hover: 0 2px 0 #01476e, 0 6px 16px -4px rgb(2 117 179 / 0.4);
+  --f-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --f-body: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --display-weight: 800;
+  --display-tracking: -0.025em;
+  --canvas-decor: radial-gradient(46rem 20rem at 85% -6rem, rgb(234 88 12 / 0.06), transparent 70%);
+}
+
+/* ---------- Theme: EVENING - warm obsidian & calm night surfaces ---------- */
+[data-theme="evening"] {
+  color-scheme: dark;
+  --c-canvas: #141311;
+  --c-surface: #1d1c19;
+  --c-sunken: #100f0d;
+  --c-ink: #f5f3ee;
+  --c-dim: #a8a298;
+  --c-faint: #787268;
+  --c-line: #2e2c26;
+  --c-rule: #2a2822;
+  --c-brand: #0ea5e9;
+  --c-onbrand: #ffffff;
+  --c-accent: #f97316;
+  --c-onaccent: #141311;
+  --c-good: #5cb864;
+  --c-warn: #eab308;
+  --c-bad: #f87171;
+  --c-toast-good-bg: #1b5e25;
+  --c-toast-good-fg: #f5f3ee;
+  --c-toast-good-border: #2f8a3c;
+  --c-toast-bad-bg: #9f1832;
+  --c-toast-bad-fg: #f5f3ee;
+  --c-toast-bad-border: #dc4662;
+  --c-hit: #4ca154;
+  --c-onhit: #ffffff;
+  --c-near: #eab308;
+  --c-miss: #35322b;
+  --c-gold-bg: #3b2d0a;
+  --c-gold-fg: #fcd34d;
+  --c-gold-line: #78550e;
+  --c-silver-bg: #272c33;
+  --c-silver-fg: #e2e8f0;
+  --c-silver-line: #475569;
+  --c-bronze-bg: #3b2012;
+  --c-bronze-fg: #fdba74;
+  --c-bronze-line: #7c3c1e;
+  --s-card: inset 0 1px 0 rgb(255 255 255 / 0.04), 0 10px 24px -12px rgb(0 0 0 / 0.65);
+  --s-tile: inset 0 1px 0 rgb(255 255 255 / 0.04), 0 4px 12px -4px rgb(0 0 0 / 0.5);
+  --s-btn: 0 2px 0 rgb(0 0 0 / 0.55), 0 4px 14px -4px rgb(14 165 233 / 0.3);
+  --s-btn-hover: 0 2px 0 rgb(0 0 0 / 0.65), 0 6px 18px -4px rgb(14 165 233 / 0.4);
+  --canvas-decor: radial-gradient(46rem 20rem at 85% -6rem, rgb(249 115 22 / 0.08), transparent 70%);
+}
+
+/* ---------- Shared Base --------------------------------------------------- */
+@layer base {
+  ::selection {
+    background: color-mix(in oklab, var(--c-accent) 28%, transparent);
+  }
+  :focus-visible {
+    outline: 3px solid var(--c-accent);
+    outline-offset: 2px;
+  }
+  [dir="rtl"] .flip-rtl {
+    transform: scaleX(-1);
+  }
+}
+
+/* ---------- Shared Morning Table Primitives (Tailwind v4 @layer components) */
+@layer components {
+  .font-display-h {
+    font-family: var(--f-display);
+    font-weight: var(--display-weight);
+    letter-spacing: var(--display-tracking);
+    line-height: 1.08;
+  }
+
+  .font-mono-num {
+    @apply font-mono tabular-nums;
+  }
+
+  .eyebrow {
+    @apply font-mono text-[0.72rem] font-bold tracking-[0.12em] uppercase text-accent;
+  }
+
+  /* Surfaces */
+  .card {
+    @apply bg-surface border-[length:var(--bw)] border-line rounded-card shadow-card;
+  }
+  .card-flat {
+    @apply bg-surface border-[length:var(--bw)] border-line rounded-card;
+  }
+  .inset {
+    @apply bg-sunken border border-rule;
+    border-radius: calc(var(--r-card) - 4px);
+  }
+  .card-header {
+    @apply flex items-start justify-between gap-2 border-b border-rule bg-sunken px-3 py-2.5 sm:px-3.5;
+  }
+  .card-header .badge:not(.badge-good):not(.badge-warn):not(.badge-bad):not(.badge-brand):not(.badge-accent):not(.badge-gold):not(.badge-silver):not(.badge-bronze) {
+    background: var(--c-surface);
+  }
+  .card-body {
+    @apply px-3 py-2.5 sm:px-3.5;
+  }
+  .card-footer {
+    @apply border-t border-rule px-3 py-2 sm:px-3.5;
+  }
+
+  /* Hairline grid for full-title game cells without cramped pill borders */
+  .hairline-grid {
+    @apply grid gap-px bg-rule border border-rule overflow-hidden;
+    border-radius: calc(var(--r-card) - 4px);
+  }
+  .hairline-cell {
+    @apply bg-surface;
+  }
+  .hairline-cell-muted {
+    @apply bg-sunken;
+  }
+
+  /* Buttons - 3-tier colour grammar */
+  .btn {
+    @apply inline-flex items-center justify-center gap-[0.45rem] rounded-ctl border border-transparent font-semibold text-sm leading-[1.1] cursor-pointer select-none text-center transition-[transform,box-shadow,background-color,border-color,color,opacity] duration-150;
+    min-height: var(--btn-h);
+    padding: 0.5rem 1.05rem;
+  }
+  .btn:disabled {
+    @apply opacity-50 cursor-not-allowed transform-none;
+  }
+  /* Tier 2: Steady Input Ocean Blue (Paste Result & Landing/Auth primary CTAs) */
+  .btn-primary {
+    @apply bg-brand text-onbrand shadow-btn;
+  }
+  /* Tier 3: Play & Completion Payoff Green (Play, Post Result + 100%-complete Share) */
+  .btn-hit {
+    @apply bg-hit text-onhit;
+    box-shadow: 0 2px 0 #2e6e35, 0 4px 12px -4px rgb(76 161 84 / 0.3);
+  }
+  /* Logo Purple (Share Card image export) */
+  .btn-purple {
+    background: color-mix(in oklab, var(--c-tile-purple) 84%, black);
+    color: #ffffff;
+    box-shadow: 0 2px 0 color-mix(in oklab, var(--c-tile-purple) 58%, black), 0 4px 12px -4px color-mix(in oklab, var(--c-tile-purple) 40%, transparent);
+  }
+  /* Tier 1: Calm Secondary (Board, navigation, partial Share) */
+  .btn-secondary {
+    @apply bg-surface text-ink border-line;
+  }
+  .btn-ghost {
+    @apply bg-transparent text-dim border-transparent;
+  }
+  /* Destructive / Give up Red */
+  .btn-danger {
+    background: color-mix(in oklab, var(--c-bad) 12%, var(--c-surface));
+    color: var(--c-bad);
+    border-color: color-mix(in oklab, var(--c-bad) 40%, transparent);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .btn-primary:hover:not(:disabled) {
+      background: color-mix(in oklab, var(--c-brand) 90%, var(--c-ink));
+      box-shadow: var(--s-btn-hover);
+      transform: translateY(-1px);
+    }
+    .btn-hit:hover:not(:disabled) {
+      background: color-mix(in oklab, var(--c-hit) 90%, var(--c-ink));
+      box-shadow: 0 2px 0 #255a2b, 0 6px 16px -4px rgb(76 161 84 / 0.38);
+      transform: translateY(-1px);
+    }
+    .btn-purple:hover:not(:disabled) {
+      background: color-mix(in oklab, var(--c-tile-purple) 76%, black);
+      box-shadow: 0 2px 0 color-mix(in oklab, var(--c-tile-purple) 50%, black), 0 6px 16px -4px color-mix(in oklab, var(--c-tile-purple) 48%, transparent);
+      transform: translateY(-1px);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      @apply bg-sunken;
+      border-color: color-mix(in oklab, var(--c-ink) 25%, var(--c-line));
+      transform: translateY(-1px);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      @apply text-ink bg-sunken;
+    }
+    .btn-danger:hover:not(:disabled) {
+      background: color-mix(in oklab, var(--c-bad) 20%, var(--c-surface));
+      border-color: var(--c-bad);
+      transform: translateY(-1px);
+    }
+  }
+  .btn:active:not(:disabled) {
+    transform: translateY(1px);
+    box-shadow: none;
+  }
+  .btn-sm {
+    min-height: var(--btn-h-sm);
+    padding: 0.35rem 0.75rem;
+    font-size: 0.78rem;
+  }
+  .btn-block {
+    @apply w-full;
+  }
+
+  /* Form fields - 16px base font prevents iOS zoom-on-focus */
+  .field {
+    @apply w-full min-h-11 px-3.5 py-2 text-base text-ink bg-sunken border-[length:var(--bw)] border-line rounded-ctl placeholder:text-faint transition-[border-color,box-shadow] duration-150;
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--c-brand);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--c-brand) 22%, transparent);
+  }
+  .field[aria-invalid="true"] {
+    border-color: var(--c-bad);
+  }
+  .field[aria-invalid="true"]:focus {
+    border-color: var(--c-bad);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--c-bad) 22%, transparent);
+  }
+  .label {
+    @apply block mb-1.5 text-[0.8rem] font-semibold text-dim;
+  }
+
+  /* Badges */
+  .badge {
+    @apply inline-flex items-center gap-[0.3rem] px-2 py-[0.18rem] rounded-full text-xs font-semibold bg-sunken text-dim border border-rule;
+  }
+  .badge-warn {
+    background: color-mix(in oklab, var(--c-near) 16%, transparent);
+    @apply text-warn border-transparent;
+  }
+  .badge-good {
+    background: color-mix(in oklab, var(--c-hit) 14%, transparent);
+    @apply text-good border-transparent;
+  }
+  .badge-bad {
+    background: color-mix(in oklab, var(--c-bad) 14%, transparent);
+    @apply text-bad border-transparent;
+  }
+  .badge-brand {
+    @apply bg-brand text-onbrand border-transparent;
+  }
+  .badge-accent {
+    background: color-mix(in oklab, var(--c-accent) 14%, transparent);
+    @apply text-accent border-transparent;
+  }
+  .badge-gold {
+    background: var(--c-gold-bg);
+    color: var(--c-gold-fg);
+    border: 1px solid var(--c-gold-line);
+  }
+  .badge-silver {
+    background: var(--c-silver-bg);
+    color: var(--c-silver-fg);
+    border: 1px solid var(--c-silver-line);
+  }
+  .badge-bronze {
+    background: var(--c-bronze-bg);
+    color: var(--c-bronze-fg);
+    border: 1px solid var(--c-bronze-line);
+  }
+
+  /* Alerts */
+  .alert {
+    @apply flex items-start gap-2.5 px-3.5 py-2.5 rounded-ctl text-[0.85rem] border border-transparent;
+  }
+  .alert-bad {
+    background: color-mix(in oklab, var(--c-bad) 11%, var(--c-surface));
+    border-color: color-mix(in oklab, var(--c-bad) 35%, transparent);
+    @apply text-bad;
+  }
+  .alert-warn {
+    background: color-mix(in oklab, var(--c-warn) 12%, var(--c-surface));
+    border-color: color-mix(in oklab, var(--c-warn) 42%, transparent);
+    @apply text-ink;
+  }
+  .alert-good {
+    background: color-mix(in oklab, var(--c-hit) 12%, var(--c-surface));
+    border-color: color-mix(in oklab, var(--c-hit) 40%, transparent);
+    @apply text-good;
+  }
+
+  /* Progress pips */
+  .pip {
+    @apply inline-block rounded-full border border-transparent;
+    width: 8px;
+    height: 8px;
+    background: color-mix(in oklab, var(--c-ink) 22%, var(--c-surface));
+  }
+  .pip-done {
+    @apply border-transparent bg-hit;
+  }
+}

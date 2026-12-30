@@ -1,0 +1,25 @@
+{
+  "name": "compdle-extension",
+  "private": true,
+  "description": "Open-source browser extension for Compdle (Chrome, Edge, Brave, Firefox) and daily puzzle score parsers.",
+  "license": "MIT",
+  "packageManager": "pnpm@12.21.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @compdle/extension dev",
+    "build": "turbo build",
+    "build:chrome": "pnpm --filter @compdle/games build && pnpm --filter @compdle/shared build && pnpm --filter @compdle/extension build:chrome",
+    "build:firefox": "pnpm --filter @compdle/games build && pnpm --filter @compdle/shared build && pnpm --filter @compdle/extension build:firefox",
+    "pack": "pnpm --filter @compdle/games build && pnpm --filter @compdle/shared build && pnpm --filter @compdle/extension run pack",
+    "pack:chrome": "pnpm --filter @compdle/games build && pnpm --filter @compdle/shared build && pnpm --filter @compdle/extension pack:chrome",
+    "pack:firefox": "pnpm --filter @compdle/games build && pnpm --filter @compdle/shared build && pnpm --filter @compdle/extension pack:firefox",
+    "typecheck": "turbo typecheck",
+    "test": "turbo test"
+  },
+  "devDependencies": {
+    "turbo": "^2.5.0",
+    "typescript": "^5.8.2"
+  }
+}

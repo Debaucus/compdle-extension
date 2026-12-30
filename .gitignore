@@ -1,0 +1,10 @@
+node_modules
+dist
+dist-firefox
+apps/extension/release
+.turbo
+coverage
+.DS_Store
+*.tgz
+.env
+.env.*

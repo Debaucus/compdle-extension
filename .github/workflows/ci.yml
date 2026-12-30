@@ -1,0 +1,54 @@
+name: CI & Release Builds
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+jobs:
+  verify:
+    name: Build, Typecheck & Test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm typecheck
+      - run: pnpm test
+
+  release:
+    name: Publish Extension Release Artifacts
+    needs: verify
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm pack
+      - name: Generate SHA-256 checksums
+        working-directory: apps/extension/release
+        run: sha256sum compdle-chrome-v*.zip compdle-firefox-v*.zip > SHA256SUMS.txt
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          gh release create "$TAG" \
+            apps/extension/release/compdle-chrome-v*.zip \
+            apps/extension/release/compdle-firefox-v*.zip \
+            apps/extension/release/SHA256SUMS.txt \
+            --title "Compdle Extension $TAG" \
+            --notes "Built transparently from public source tag `$TAG`. Verify archive integrity with `SHA256SUMS.txt`."
