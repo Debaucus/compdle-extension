@@ -1,8 +1,8 @@
-# `@compdle/games` — Parser Guide & Lessons Learned
+# `@compdle/games` - Parser Guide & Lessons Learned
 
 This package owns share-text parsing, FEN-style notation encoding/decoding, native share reconstruction, and multi-game extraction for all Compdle games.
 
-Before adding or updating a game parser, follow the guidelines below — every rule comes from real bugs caught across the 207+ existing games.
+Before adding or updating a game parser, follow the guidelines below. Every rule comes from real bugs caught across the existing games.
 
 ---
 
@@ -32,7 +32,7 @@ As games pass `#1,000` (97+ games in Compdle already have, and `wordle`/`mini`/`
 - `2 015` / `2\u00a0015` / `2\u202f015` (FR, SV, FI, PL, RU, CS, EN-ZA)
 - `2.015` (DE, ES, NL, IT, PT)
 - `2'015` / `2’015` (CH)
-- `٢٠١٥`, `২০১৫`, `๒๐๑๕`, `２０１５` (AR, BN, TH, fullwidth — already mapped to ASCII by `normalizeShareText`)
+- `٢٠١٥`, `২০১৫`, `๒๐๑๕`, `２０１５` (AR, BN, TH, fullwidth; already mapped to ASCII by `normalizeShareText`)
 
 Use strict **non-capturing** thousands grouping so capture indices never shift:
 
@@ -40,8 +40,8 @@ Use strict **non-capturing** thousands grouping so capture indices never shift:
 (?:\d{1,3}(?:[,.'’ ]\d{3})+|\d+)
 ```
 
-- Always use `parseFormattedInt(match[n]!)` for puzzle numbers and integer scores — never raw `Number.parseInt(match[n]!, 10)`.
-- Update hardcoded literal denominators too (e.g. `50[,.'’ ]?000`, `15[,.'’ ]?000`, `7[,.'’ ]?000` — not `50,?000`).
+- Always use `parseFormattedInt(match[n]!)` for puzzle numbers and integer scores, never raw `Number.parseInt(match[n]!, 10)`.
+- Update hardcoded literal denominators too (e.g. `50[,.'’ ]?000`, `15[,.'’ ]?000`, `7[,.'’ ]?000`, not `50,?000`).
 
 ### Watch for adjacent-number collisions
 If a puzzle number can be immediately followed by whitespace and a 3-digit score/depth (like `Krillion #125 400m`), a naive space-allowing grouping regex will swallow `400` into the puzzle number. Guard with a negative lookahead before unit tokens:
@@ -51,7 +51,7 @@ If a puzzle number can be immediately followed by whitespace and a 3-digit score
 ```
 
 ### Preserve trailing zeros in decimal notations
-For decimal values stored in FEN-style notation strings (like `Fermi`'s `3.00×` or `TimeGuessr`'s `3.0mi`), use `normalizeFormattedDecimalString(raw)` — **not** `String(parseFormattedFloat(raw))`, which strips trailing zeros and breaks notation round-trips.
+For decimal values stored in FEN-style notation strings (like `Fermi`'s `3.00×` or `TimeGuessr`'s `3.0mi`), use `normalizeFormattedDecimalString(raw)`, **not** `String(parseFormattedFloat(raw))`, which strips trailing zeros and breaks notation round-trips.
 
 ### Decimal comma support
 Allow `(?:[.,]\d+)` (or `[\d,. '’]+` fed to `normalizeFormattedDecimalString`/`parseFormattedFloat`) on decimal scores, times, percentages, and distances. Replace `,` with `.` before calling `Number.parseFloat`.
@@ -89,7 +89,7 @@ iOS, macOS, WhatsApp, Slack, and Android frequently append `\uFE0F` (VS16) to `�
 
 - **Always include `/i`** on header/title regexes (we caught `packle` missing it).
 - **Always include `/u`** when using `\p{L}`, `\p{M}`, or astral emojis in regexes.
-- **Keep `HEADER_SPLIT_RE` in `src/registry.ts` in sync** with every new game's header pattern — use the same thousands-grouping pattern, Unicode month pattern (`[\p{L}\p{M}]+\.?`), optional `#?`, and unit-boundary lookaheads.
+- **Keep `HEADER_SPLIT_RE` in `src/registry.ts` in sync** with every new game's header pattern. Use the same thousands-grouping pattern, Unicode month pattern (`[\p{L}\p{M}]+\.?`), optional `#?`, and unit-boundary lookaheads.
 - **Keep cross-game guards in `src/registry.ts` in sync.** When adding alternate tile colors or VS16 handling to a game, check filters like the orphan-`krillion` row guard so rows aren't misattributed during multi-game pastes.
 - **Keep `notationVersion: 1`** for backward-compatible notation extensions (e.g., extending `[GYBW]` to `[GYOUBW]` leaves all existing stored notations valid).
 - **Watch duplicate object keys** in lookup maps (e.g., `MONTH_NAMES` sharing words like `oktober` across German and Indonesian). `tsc --noEmit` catches these (`TS1117`).
